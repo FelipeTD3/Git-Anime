@@ -33,11 +33,11 @@ https://felipetd3.github.io/gitanime
 Adicione aqui algumas screenshots do projeto.
 
 ```md
-![Home](./assets/home.png)
+![Home](./assets/home.jpeg)
 
-![Detalhes](./assets/modal.png)
+![Detalhes](./assets/modal.jpeg)
 
-![Favoritos](./assets/favoritos.png)
+![Favoritos](./assets/favorito.jpeg)
 ```
 
 ---
