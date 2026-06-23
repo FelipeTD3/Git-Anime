@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7c3aed" />
+  <title>GitAnime</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="blob blob-c"></div>
+  </div>
+
+  <nav class="topnav" id="topnav">
+    <div class="topnav-left">
+      <h1 class="logo" aria-label="GitAnime">Git<span>Anime</span></h1>
+    </div>
+
+    <div class="topnav-center">
+      <div class="search-wrapper" id="searchWrapper">
+        <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="9" cy="9" r="6"></circle>
+          <path d="M15 15l3 3"></path>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Buscar anime…" autocomplete="off" spellcheck="false" />
+        <button id="clearSearchBtn" class="clear-btn hidden" type="button" aria-label="Limpar busca">✕</button>
+        <div id="searchHistory" class="search-history hidden"></div>
+      </div>
+    </div>
+
+    <div class="topnav-right">
+      <button id="themeToggleBtn" class="nav-icon-btn" type="button" aria-label="Alternar tema">🌙</button>
+      <button id="surpriseBtn" class="nav-icon-btn" type="button" aria-label="Anime aleatório">🎲</button>
+      <button id="showFavoritesBtn" class="nav-pill-btn" type="button" aria-label="Abrir favoritos">
+        ★ <span id="favCount" class="fav-badge hidden">0</span>
+      </button>
+      <button id="showListsBtn" class="nav-pill-btn" type="button" aria-label="Abrir listas">☰</button>
+    </div>
+  </nav>
+
+  <div class="genre-strip">
+    <div class="genre-scroll" id="genreScroll" aria-label="Gêneros"></div>
+  </div>
+
+  <div id="filtersBar" class="filters-bar hidden">
+    <div class="filters-inner">
+      <select id="filterType" class="filter-select" aria-label="Filtrar por tipo">
+        <option value="">Tipo: Todos</option>
+        <option value="tv">TV</option>
+        <option value="movie">Filme</option>
+        <option value="ova">OVA</option>
+        <option value="ona">ONA</option>
+        <option value="special">Special</option>
+      </select>
+
+      <select id="filterStatus" class="filter-select" aria-label="Filtrar por status">
+        <option value="">Status: Todos</option>
+        <option value="airing">Em exibição</option>
+        <option value="complete">Finalizado</option>
+        <option value="upcoming">Em breve</option>
+      </select>
+
+      <select id="filterYear" class="filter-select" aria-label="Filtrar por ano">
+        <option value="">Ano: Todos</option>
+      </select>
+
+      <select id="filterRating" class="filter-select" aria-label="Filtrar por nota mínima">
+        <option value="">Nota mín.</option>
+        <option value="6">6+</option>
+        <option value="7">7+</option>
+        <option value="8">8+</option>
+        <option value="9">9+</option>
+      </select>
+
+      <select id="filterOrder" class="filter-select" aria-label="Ordenar resultados">
+        <option value="">Ordenar</option>
+        <option value="score">Nota</option>
+        <option value="popularity">Popularidade</option>
+        <option value="episodes">Episódios</option>
+        <option value="start_date">Ano</option>
+      </select>
+
+      <button id="applyFiltersBtn" class="filter-apply-btn" type="button">Aplicar</button>
+      <button id="clearFiltersBtn" class="filter-clear-btn" type="button">Limpar</button>
+    </div>
+  </div>
+
+  <main class="stage">
+    <div class="shelf-controls">
+      <span class="shelf-label" id="sectionTitle">TOP ANIMES</span>
+      <div class="shelf-actions">
+        <button id="backToTopBtn" class="shelf-btn hidden" type="button">← Voltar</button>
+        <button id="toggleFiltersBtn" class="shelf-btn" type="button">⚙ Filtros</button>
+      </div>
+    </div>
+
+    <section class="carousel-wrap" id="carouselWrap" aria-label="Carrossel de animes">
+      <div class="carousel-fade carousel-fade--left" aria-hidden="true"></div>
+      <div class="carousel-fade carousel-fade--right" aria-hidden="true"></div>
+
+      <button class="carousel-arrow arrow-left hidden" id="arrowLeft" type="button" aria-label="Anterior">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <button class="carousel-arrow arrow-right hidden" id="arrowRight" type="button" aria-label="Próximo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+
+      <div class="carousel-viewport" id="carouselViewport" tabindex="0">
+        <div class="carousel-track" id="carouselTrack"></div>
+      </div>
+    </section>
+
+    <section class="info-panel" id="infoPanel" aria-live="polite">
+      <div class="info-panel-inner hidden" id="infoPanelInner">
+        <div class="info-panel-bg" id="infoPanelBg" aria-hidden="true"></div>
+        <div class="info-panel-content">
+          <h2 class="info-title" id="infoTitle"></h2>
+          <p class="info-meta" id="infoMeta"></p>
+          <div class="info-tags" id="infoTags"></div>
+          <div class="info-btns">
+            <button id="infoFavBtn" class="ibtn ibtn-primary" type="button">☆ Favoritar</button>
+            <button id="infoListBtn" class="ibtn ibtn-ghost" type="button">📋 Lista</button>
+            <button id="infoDetailBtn" class="ibtn ibtn-ghost" type="button">🔍 Detalhes</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="loadMoreContainer" class="load-more-wrap hidden">
+      <button id="loadMoreBtn" class="load-more-btn" type="button">Carregar mais fitas</button>
+    </div>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-sheet">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Fechar">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="listsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="listsTitle">
+    <div class="modal-backdrop" id="listsModalBackdrop"></div>
+    <div class="modal-sheet modal-sheet--sm">
+      <button class="modal-close" id="listsModalClose" type="button" aria-label="Fechar">✕</button>
+      <h2 class="modal-heading" id="listsTitle">Minhas Listas</h2>
+
+      <div class="lists-tabs">
+        <button class="list-tab active" type="button" data-list="watching">👁 Assistindo</button>
+        <button class="list-tab" type="button" data-list="planToWatch">📌 Quero ver</button>
+        <button class="list-tab" type="button" data-list="completed">✅ Assistidos</button>
+      </div>
+
+      <div id="listsContent" class="lists-content"></div>
+
+      <div class="lists-export">
+        <button id="exportBtn" type="button">⬇ Exportar</button>
+        <label class="import-label">⬆ Importar
+          <input type="file" id="importFile" accept=".json,application/json" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div id="addToListModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="addToListHeading">
+    <div class="modal-backdrop" id="addToListBackdrop"></div>
+    <div class="modal-sheet modal-sheet--xs">
+      <button class="modal-close" id="addToListClose" type="button" aria-label="Fechar">✕</button>
+      <h3 class="modal-heading" id="addToListHeading">Adicionar à lista</h3>
+      <div id="addToListAnimeTitle" class="atl-title"></div>
+
+      <div class="atl-options">
+        <button class="atl-btn" type="button" data-list="watching">👁 Assistindo</button>
+        <button class="atl-btn" type="button" data-list="planToWatch">📌 Quero ver</button>
+        <button class="atl-btn" type="button" data-list="completed">✅ Já assisti</button>
+      </div>
+
+      <label class="note-label" for="animeNote">Nota pessoal</label>
+      <textarea id="animeNote" class="note-textarea" rows="3" placeholder="Escreva sua opinião…"></textarea>
+      <button id="saveNoteBtn" class="save-note-btn" type="button">Salvar</button>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
