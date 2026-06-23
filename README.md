@@ -18,13 +18,9 @@ Busque, descubra e organize seus animes favoritos em uma interface inspirada em 
 ## ✨ Demonstração
 
 > 🔗 **Acesse o projeto:**  
-> Cole aqui o link do GitHub Pages
+> [Acesse aqui o Git Anime!](https://felipetd3.github.io/Git-Anime/)
 
-Exemplo:
 
-```txt
-https://felipetd3.github.io/gitanime
-```
 
 ---
 
