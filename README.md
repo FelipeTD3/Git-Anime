@@ -24,18 +24,15 @@ Busque, descubra e organize seus animes favoritos em uma interface inspirada em 
 
 ---
 
-# 📸 Preview
+## 🏠 Preview
 
-Adicione aqui algumas screenshots do projeto.
+Aqui algumas screenshots do projeto.
 
-```md
 ![Home](./assets/home.jpeg)
 
 ![Detalhes](./assets/modal.jpeg)
 
 ![Favoritos](./assets/favorito.jpeg)
-```
-
 ---
 
 # 🚀 Funcionalidades
